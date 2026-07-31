@@ -13,7 +13,7 @@ import { validateUrlForSSRF } from '@/lib/server/ssrf-guard';
 export interface ResolvedModel extends ModelWithInfo {
   /** Original model string (e.g. "openai/gpt-4o-mini") */
   modelString: string;
-  /** Resolved provider ID (e.g. "openai", "ollama") */
+  /** Resolved provider ID (e.g. "openai", "openrouter") */
   providerId: string;
   /** Effective API key after server-side fallback resolution */
   apiKey: string;
@@ -34,7 +34,7 @@ export function resolveModel(params: {
   const { providerId, modelId } = parseModelString(modelString);
 
   // SSRF validation applies only to client-supplied base URLs.
-  // Server-configured URLs (e.g. OLLAMA_BASE_URL from env/YAML) flow through
+  // Server-configured URLs (e.g. OPENROUTER_BASE_URL from env/YAML) flow through
   // resolveBaseUrl() and bypass this check — they're trusted by the operator.
   const clientBaseUrl = params.baseUrl || undefined;
   if (clientBaseUrl && process.env.NODE_ENV === 'production') {

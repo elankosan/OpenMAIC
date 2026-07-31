@@ -1,15 +1,36 @@
 services:
   openmaic:
-    build: .
-    ports:
-      - "3000:3000"
+    image: openmaic-openmaic:latest
+    container_name: openmaic
+    restart: unless-stopped
     env_file:
       - .env.local
     volumes:
+      - openmaic-data:/app/data
       # Optional: mount server-providers.yml for provider config
       # - ./server-providers.yml:/app/server-providers.yml:ro
-      - openmaic-data:/app/data
-    restart: unless-stopped
+    networks:
+      - traefik-net
+      - app_internal
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.openmaic.rule=Host(`class.digity.dev`)"
+      - "traefik.http.routers.openmaic.entrypoints=websecure"
+      - "traefik.http.routers.openmaic.tls.certresolver=le"
+      - "traefik.http.routers.openmaic.tls=true"
+      - "traefik.http.services.openmaic.loadbalancer.server.port=3000"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1:3000 || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
 
 volumes:
   openmaic-data:
+
+networks:
+  traefik-net:
+    external: true
+  app_internal:
+    external: true

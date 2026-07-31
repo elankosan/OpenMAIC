@@ -17,7 +17,7 @@ export type BuiltInProviderId =
   | 'siliconflow'
   | 'doubao'
   | 'grok'
-  | 'ollama';
+  | 'openrouter';
 
 /**
  * Provider ID (built-in or custom)

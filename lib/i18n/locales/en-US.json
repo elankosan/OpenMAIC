@@ -405,7 +405,7 @@
       "glm": "GLM",
       "siliconflow": "SiliconFlow",
       "doubao": "Doubao",
-      "ollama": "Ollama (Local)"
+      "openrouter": "OpenRouter"
     },
     "providerTypes": {
       "openai": "OpenAI Protocol",
